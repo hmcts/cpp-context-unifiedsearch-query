@@ -56,7 +56,7 @@ public class DefendantQueryParameters {
     }
 
     public int getPageSize() {
-        return pageSize;
+        return pageSize == 0 ? 10 : pageSize;
     }
 
     public int getStartFrom() {
@@ -101,7 +101,7 @@ public class DefendantQueryParameters {
 
     public QueryParameters toQueryParameters() {
         return new QueryParametersBuilder()
-                .withPageSize(this.pageSize)
+                .withPageSize(this.getPageSize())
                 .withStartFrom(this.startFrom)
                 .withPncId(this.pncId)
                 .withCroNumber(this.croNumber)

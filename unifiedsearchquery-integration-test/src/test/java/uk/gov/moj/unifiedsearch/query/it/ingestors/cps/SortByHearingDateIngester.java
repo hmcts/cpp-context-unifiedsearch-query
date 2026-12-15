@@ -5,12 +5,12 @@ import static java.util.Collections.emptyList;
 import static java.util.Collections.singletonList;
 import static java.util.stream.Collectors.toList;
 
+import uk.gov.justice.services.common.util.UtcClock;
 import uk.gov.moj.cpp.unifiedsearch.test.util.ingest.ElasticSearchIndexIngestorUtil;
 import uk.gov.moj.cpp.unifiedsearch.test.util.ingest.document.cps.CaseDocument;
 import uk.gov.moj.cpp.unifiedsearch.test.util.ingest.mothers.cps.CaseDocumentMother;
 import uk.gov.moj.cpp.unifiedsearch.test.util.ingest.mothers.cps.HearingDocumentMother;
 
-import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 
@@ -20,6 +20,7 @@ public class SortByHearingDateIngester {
 
     private ElasticSearchIndexIngestorUtil elasticSearchIndexIngestorUtil = new ElasticSearchIndexIngestorUtil();
     private List<CaseDocument> indexedCaseList;
+    private static final UtcClock CLOCK = new UtcClock();
 
     public void loadCaseDocuments() throws Exception {
         indexedCaseList = createCaseDocuments();
@@ -32,22 +33,22 @@ public class SortByHearingDateIngester {
         caseBuilderList.get(0)
                 .withParties(emptyList())
                 .withHearings(singletonList(HearingDocumentMother.defaultHearingAsBuilder()
-                        .withHearingDateTime(ZonedDateTime.now().minusDays(2).format(ISO_INSTANT))
+                        .withHearingDateTime(CLOCK.now().minusDays(2).format(ISO_INSTANT))
                         .build()));
 
         caseBuilderList.get(1)
                 .withParties(emptyList())
                 .withHearings(ImmutableList.of(HearingDocumentMother.defaultHearingAsBuilder()
-                                .withHearingDateTime(ZonedDateTime.now().plusMinutes(10).format(ISO_INSTANT))
+                                .withHearingDateTime(CLOCK.now().plusMinutes(10).format(ISO_INSTANT))
                                 .build(),
                         HearingDocumentMother.defaultHearingAsBuilder()
-                                .withHearingDateTime(ZonedDateTime.now().plusMonths(1).format(ISO_INSTANT))
+                                .withHearingDateTime(CLOCK.now().plusMonths(1).format(ISO_INSTANT))
                                 .build()));
 
         caseBuilderList.get(2)
                 .withParties(emptyList())
                 .withHearings(Collections.singletonList(HearingDocumentMother.defaultHearingAsBuilder()
-                        .withHearingDateTime(ZonedDateTime.now().plusDays(2).format(ISO_INSTANT))
+                        .withHearingDateTime(CLOCK.now().plusDays(2).format(ISO_INSTANT))
                         .build()));
 
 

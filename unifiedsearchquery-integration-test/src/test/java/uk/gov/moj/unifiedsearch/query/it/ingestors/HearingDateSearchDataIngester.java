@@ -13,6 +13,10 @@ import uk.gov.moj.cpp.unifiedsearch.test.util.ingest.document.CaseDocument;
 import uk.gov.moj.cpp.unifiedsearch.test.util.ingest.document.HearingDocument;
 import uk.gov.moj.cpp.unifiedsearch.test.util.ingest.document.PartyDocument;
 
+import static uk.gov.moj.cpp.unifiedsearch.test.util.constant.PartyType.DEFENDANT;
+import static uk.gov.moj.cpp.unifiedsearch.test.util.ingest.mothers.OffenceDocumentMother.defaultOffenceDocument;
+import static uk.gov.moj.cpp.unifiedsearch.test.util.ingest.mothers.RepresentationOrderDocumentMother.defaultRepresentationOrder;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -75,7 +79,10 @@ public class HearingDateSearchDataIngester {
     private static PartyDocument.Builder createParty(final String postcode, final String orgName, final String firstName, final String middleName, final String lastName) {
         final PartyDocument.Builder partyBuilder = defaultPartyAsBuilder();
         partyBuilder.withPostCode(postcode);
-        partyBuilder.withOrganisationName(orgName)
+        partyBuilder.withPartyType(DEFENDANT.toString())
+                .withOffences(singletonList(defaultOffenceDocument()))
+                .withRepresentationOrder(defaultRepresentationOrder())
+                .withOrganisationName(orgName)
                 .withFirstName(firstName)
                 .withMiddleName(middleName)
                 .withLastName(lastName);
