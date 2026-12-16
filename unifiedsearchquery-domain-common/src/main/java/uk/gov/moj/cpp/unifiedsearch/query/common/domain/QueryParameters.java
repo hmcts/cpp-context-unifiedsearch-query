@@ -134,7 +134,7 @@ public class QueryParameters {
     }
 
     public int getPageSize() {
-        return pageSize;
+        return pageSize == 0 ? 10 : pageSize;
     }
 
     public int getStartFrom() {

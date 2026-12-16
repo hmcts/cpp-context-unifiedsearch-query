@@ -86,10 +86,10 @@ public class PageSizeAndStartFromQueryIT {
     }
 
     @Test
-    public void shouldReturnNothingWhenPageSizeIs0() throws IOException {
+    public void shouldReturnDefaultResultsWhenPageSizeIs0() throws IOException {
         final List<Case> caseListResults = searchByPageSizeAndStartFrom(0, 0);
 
-        assertThat(caseListResults, hasSize(0));
+        assertThat(caseListResults, hasSize(6));
     }
 
 

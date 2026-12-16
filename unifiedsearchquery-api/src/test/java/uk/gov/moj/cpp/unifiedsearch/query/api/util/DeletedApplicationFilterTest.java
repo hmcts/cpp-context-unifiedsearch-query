@@ -7,9 +7,9 @@ import static uk.gov.justice.services.messaging.JsonObjects.createReader;
 
 import java.io.StringReader;
 
-import javax.json.JsonArray;
-import javax.json.JsonObject;
-import javax.json.JsonReader;
+import jakarta.json.JsonArray;
+import jakarta.json.JsonObject;
+import jakarta.json.JsonReader;
 
 import org.junit.jupiter.api.Test;
 
